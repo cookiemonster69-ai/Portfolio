@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nadila@whoami</title>
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css?v=3">
+  
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="./grid.js" defer></script>
+  <script src="./outlines.js" defer></script>
+  <script src="./transitions.js" defer></script>
+  <script src="./avatar.js" defer></script>
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <main class="shell">
+    <div class="bento">
+      <section class="card about">
+        <div class="about-copy">
+          <h1>About Me</h1>
+          <p>Hey, I'm a tech enthusiast with an interest in cybersecurity, software development, and pretty much anything that lets me figure out how things work. I enjoy messing around with Linux, tinkering with electronics, building little projects, and exploring new technologies. I'm naturally curious and tend to fall down rabbit holes whenever something catches my attention.</p>
+<p> Outside of tech, I'm into rock music, guitar, fitness, and botany. I enjoy discovering new music, learning about plants, working out, and picking up random interests along the way. Always something new to explore, something to build, or something to learn.</p>
+        </div>
+
+        <!-- 3D levitating/rotatable stage with static image fallback -->
+        <div class="avatar" data-motion-src="">
+          <div id="avatar-stage">
+            <div id="avatar-status">Loading 3D…</div>
+          </div>
+        </div>
+      </section>
+      <a class="card skills" href="./skills.html" rel="noopener" aria-label="Skills (opens in a new tab)" data-ripple>
+        <div class="card-heading"><h2>Skills</h2><span class="arrow" aria-hidden="true">↗</span></div>
+        <div class="skill-group">
+          <div class="group-label">Programming languages</div>
+          <ul class="tags"><li>Python</li><li>C++</li><li>C</li><li>SQL</li></ul>
+        </div>
+        <div class="skill-group">
+          <div class="group-label">Web</div>
+          <ul class="tags"><li>HTML</li><li>CSS</li>
+        </div>
+        <div class="skill-group">
+          <div class="group-label">Tools</div>
+          <ul class="tags"><li>Git</li><li>GitHub</li><li>Canva</li><li>Linux</li><li>VS Code</li><li>Capcut</li><li>Esp32</li><li>Arduino IDE</li></ul>
+        </div>
+      </a>
+
+      <section class="card currently">
+        <h2>Currently</h2>
+        <p>BSc Computer Science undergraduate (2nd year) majoring in Cyber Security at Edith Cowan University. </p><p> Exploring programming, Linux, and cybersecurity through personal projects </p>
+      </section>
+
+      <section class="card contact">
+        <h2>Let’s sync up</h2>
+        <p>Interested in working together? Contact me at <a class="email" href="mailto:aknalgajasinghe@gmail.com" data-ripple>aknalgajasinghe@gmail.com</a>.</p>
+        <ul class="social-links">
+          <li>
+            <a class="social-link" href="https://www.linkedin.com/in/okcomputer/" target="_blank" rel="noopener" data-ripple>
+              <span class="social-icon" aria-hidden="true">in</span>
+              <span class="social-label"><strong>LinkedIn</strong>
+              <span>@okcomputer</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    setTimeout(() => {
+      const el = document.getElementById('avatar-status');
+      if (!window.__avatar3d && el) {
+        el.style.background = 'rgba(0,0,0,.55)';
+        el.style.color = '#fff';
+        el.style.textAlign = 'center';
+        el.textContent = '3D script did not start. Open the console (F12)';
+      }
+    }, 3000);
+  </script>
+  <script type="module" src="./avatar3d.js?v=3"></script>
+</body>
+</html>
+
